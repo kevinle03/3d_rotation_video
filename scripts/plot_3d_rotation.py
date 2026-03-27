@@ -6,6 +6,12 @@ from scipy.spatial.transform import Rotation as R
 
 # path to the IMU data CSV file
 imu_data_path = '/home/let36/capstone/data/fast_15_strokes.csv'
+# path to the paddle's 3D model
+paddle_model_path = "/home/let36/capstone/3d_models/canoe_paddle.obj"
+# path to the output folder for the videos
+output_folder = "/home/let36/capstone/scripts/outputs"
+# if folder doesn't exist, create it
+os.makedirs(output_folder, exist_ok=True)
 # import the data to a pandas dataframe
 T = pd.read_csv(imu_data_path)
 # keep only the rotation data and remove acceleration data
@@ -23,12 +29,6 @@ time_s_rot = T_rot['time_us'].values / 1e6
 quat_array = T_rot[['value_2', 'value_3', 'value_4', 'value_1']].values.copy()
 # Create a Rotation object from the quaternion array
 rotations = R.from_quat(quat_array)
-# path to the paddle's 3D model
-paddle_model_path = "/home/let36/capstone/3d_models/canoe_paddle.obj"
-# path to the output folder for the videos
-output_folder = "/home/let36/capstone/scripts/outputs"
-# if folder doesn't exist, create it
-os.makedirs(output_folder, exist_ok=True)
 # we want to create 5 videos with different views around the paddle
 views = [[0,0,-1],[0,-1,0],[0,0,1],[0,1,0],[-1,0,0]] # camera positions for the 5 views (back, right, front, left, top)
 up = [[-1,0,0],[-1,0,0],[-1,0,0],[-1,0,0],[0,0,1]] # up direction for the camera for each view (back, right, front, left, top)
